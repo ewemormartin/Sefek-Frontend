@@ -1,0 +1,90 @@
+<app-navbar (searchChanged)="onSearch($event)"></app-navbar>
+
+<div class="booking-page">
+  <h1 class="page-title">Séf Bérlés</h1>
+
+  <div class="booking-layout">
+    <!-- CALENDAR -->
+    <div class="calendar-section">
+      <app-calendar (rangeSelected)="onRangeSelected($event)"></app-calendar>
+    </div>
+
+    <!-- RIGHT PANEL -->
+    <div class="right-panel">
+
+      <!-- SELECTED CHEF -->
+      <div class="chef-panel">
+        <h3 class="section-label">A Séf</h3>
+
+        <div *ngIf="selectedChef" class="selected-chef-row">
+          <span class="chef-name">{{ selectedChef.name }}</span>
+          <span class="chef-cuisine">{{ selectedChef.cuisine }}</span>
+          <span class="chef-rate">{{ selectedChef.dailyRate }} €</span>
+          <span class="chef-base">{{ selectedChef.baseFee }} €</span>
+          <button class="btn-remove" (click)="removeChef()">Eltávolít</button>
+        </div>
+
+        <div *ngIf="!selectedChef" class="no-chef">
+          Kérjük, válasszon séfet az alábbi listából.
+        </div>
+      </div>
+
+      <!-- FEEDBACK -->
+      <div
+        *ngIf="feedbackMessage"
+        class="feedback-box"
+        [class.success]="feedbackType === 'success'"
+        [class.error]="feedbackType === 'error'"
+      >
+        <strong>{{ feedbackType === 'success' ? 'Sikeres foglalás' : 'Sikertelen foglalás' }}</strong>
+        <p>{{ feedbackMessage }}</p>
+      </div>
+
+      <!-- SUBMIT -->
+      <button class="btn-submit" (click)="submitBooking()" [disabled]="isLoading">
+        {{ isLoading ? 'Küldés...' : 'Foglalás elküldése' }}
+      </button>
+    </div>
+  </div>
+
+  <!-- CHEF LIST -->
+  <div class="chef-list-section">
+    <div *ngIf="filteredChefs.length === 0" class="no-results">
+      Nincs találat a keresési feltételekre.
+    </div>
+
+    <table *ngIf="filteredChefs.length > 0" class="chef-table">
+      <thead>
+        <tr>
+          <th>Név</th>
+          <th>Konyhatípus</th>
+          <th>Napi díj</th>
+          <th>Alapdíj</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr
+          *ngFor="let chef of filteredChefs"
+          [class.active-row]="selectedChef?.id === chef.id"
+          (click)="selectChef(chef)"
+          class="chef-row"
+        >
+          <td>{{ chef.name }}</td>
+          <td>{{ chef.cuisine }}</td>
+          <td>{{ chef.dailyRate }} €</td>
+          <td>{{ chef.baseFee }} €</td>
+          <td>
+            <button
+              class="btn-select"
+              [class.btn-selected]="selectedChef?.id === chef.id"
+              (click)="selectChef(chef); $event.stopPropagation()"
+            >
+              {{ selectedChef?.id === chef.id ? 'Kiválasztva' : 'Kiválaszt' }}
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

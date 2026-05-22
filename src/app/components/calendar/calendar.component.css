@@ -1,0 +1,99 @@
+.calendar {
+  display: inline-block;
+  border: 1px solid #e8e4dc;
+  border-radius: 2px;
+  padding: 1.25rem;
+  background: #fff;
+  min-width: 255px;
+  user-select: none;
+}
+
+.cal-header {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+
+.nav-btn {
+  background: none;
+  border: 1px solid #e0dbd0;
+  width: 28px;
+  height: 28px;
+  cursor: pointer;
+  font-size: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #888;
+  transition: border-color 0.15s, color 0.15s;
+}
+
+.nav-btn:hover {
+  border-color: #c9a84c;
+  color: #c9a84c;
+}
+
+.cal-header select {
+  border: none;
+  border-bottom: 1px solid #e0dbd0;
+  padding: 2px 4px;
+  font-size: 0.82rem;
+  color: #333;
+  background: transparent;
+  cursor: pointer;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+}
+
+.cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 2px;
+}
+
+.day-name {
+  text-align: center;
+  font-size: 0.65rem;
+  font-weight: 700;
+  color: #ccc;
+  padding: 4px 0;
+  letter-spacing: 0.08em;
+}
+
+.day-cell {
+  text-align: center;
+  padding: 6px 2px;
+  font-size: 0.82rem;
+  cursor: pointer;
+  color: #333;
+  transition: background 0.12s, color 0.12s;
+  min-height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.day-cell:not(.empty):not(.past):hover {
+  background: #fdf9f0;
+  color: #c9a84c;
+}
+
+.day-cell.empty { cursor: default; }
+
+.day-cell.past {
+  color: #e0e0e0;
+  cursor: not-allowed;
+}
+
+.day-cell.start,
+.day-cell.end {
+  background: #0f0f0f;
+  color: #fff;
+  font-weight: 700;
+}
+
+.day-cell.in-range {
+  background: #fdf9f0;
+  color: #a07830;
+}

@@ -1,0 +1,31 @@
+<div class="calendar">
+  <div class="cal-header">
+    <button class="nav-btn" (click)="prevMonth()">&#8249;</button>
+    <select [value]="currentMonth" (change)="onMonthChange($event)">
+      <option *ngFor="let m of monthNames; let i = index" [value]="i">{{ m }}</option>
+    </select>
+    <select [value]="currentYear" (change)="onYearChange($event)">
+      <option *ngFor="let y of years" [value]="y">{{ y }}</option>
+    </select>
+    <button class="nav-btn" (click)="nextMonth()">&#8250;</button>
+  </div>
+
+  <div class="cal-grid">
+    <div class="day-name" *ngFor="let d of dayNames">{{ d }}</div>
+
+    <ng-container *ngFor="let week of weeks">
+      <div
+        *ngFor="let day of week"
+        class="day-cell"
+        [class.empty]="!day"
+        [class.start]="isStart(day)"
+        [class.end]="isEnd(day)"
+        [class.in-range]="isInRange(day)"
+        [class.past]="isPast(day)"
+        (click)="selectDay(day)"
+      >
+        {{ day ? day.getDate() : '' }}
+      </div>
+    </ng-container>
+  </div>
+</div>

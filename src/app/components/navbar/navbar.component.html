@@ -1,0 +1,18 @@
+<nav class="navbar">
+  <div class="navbar-container">
+    <div class="navbar-left">
+      <span class="navbar-brand">Gourmet Moments</span>
+      <a class="nav-link" href="#">Séf Bérlés</a>
+    </div>
+    <div class="navbar-right">
+      <input
+        class="search-input"
+        type="text"
+        placeholder="Keresés"
+        [(ngModel)]="searchTerm"
+        (input)="onSearchInput()"
+      />
+      <button class="search-btn" (click)="onSearch()">Keresés</button>
+    </div>
+  </div>
+</nav>
